@@ -5,6 +5,8 @@
  * @link        http://www.jelix.org
  * @licence     GNU Lesser General Public Licence see LICENCE file or http://www.gnu.org/licenses/lgpl.html
  */
+
+use Jelix\IniFile\IniInvalidArgumentException;
 use \Jelix\IniFile\IniModifier as IniModifier;
 use \Jelix\IniFile\MultiIniModifier as MultiIniModifier;
 
@@ -884,4 +886,45 @@ timeout=30
         $this->assertTrue($ini->isModified());
         $ini->clearModifierFlag();
     }
+
+
+    public function testSetBadSectionNameWithBracket()
+    {
+        $content = 'foo=bar
+[hello]
+word=world
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+
+        $this->expectException('\Jelix\IniFile\IniInvalidArgumentException');
+        $ini->setValue('bar', 'yo', "baz[car]");
+    }
+
+
+    public function testSetBadSectionNameWithLineReturn()
+    {
+        $content = 'foo=bar
+[hello]
+word=world
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+
+        $this->expectException('\Jelix\IniFile\IniInvalidArgumentException');
+        $ini->setValue('bar', 'yo', "baz\ncar");
+    }
+
+    public function testSetBadSectionNameContainingIniContent()
+    {
+        $content = 'foo=bar
+[hello]
+word=world
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+
+        $this->expectException('\Jelix\IniFile\IniInvalidArgumentException');
+        $ini->setValue('bar', 'yo', "baz]\ncar=ford\n[zoo");
+    }
+
+
+
 }

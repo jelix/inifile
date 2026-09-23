@@ -10,7 +10,7 @@ use \Jelix\IniFile\MultiIniModifier as MultiIniModifier;
 
 require_once(__DIR__.'/lib.php');
 
-class IniModifierTest extends \PHPUnit\Framework\TestCase {
+class IniModifierParserTest extends \PHPUnit\Framework\TestCase {
 
     public function testParseEmptyFile()
     {
@@ -102,6 +102,7 @@ truc=machin
         $this->assertEquals($expected, $parser->getContent());
     }
 
+
     public function testParseFileSectionCoolName()
     {
         $content = '
@@ -116,7 +117,7 @@ truc=machin
 [qsk:!893840012+4°05£%£$^*%!:,=){}]
 truc=machin2
 
-[some[other]brackets]
+[some[other]
 truc=machin3
 ';
         $expected = array(
@@ -432,4 +433,41 @@ case[key1] = aaa
 
 
     }
+
+    public function testParseFileMultineValue()
+    {
+        $content = '
+; a comment
+
+foo=bar
+bar="baz
+[zoo]
+car=ford"
+
+[aSection]
+truc=machin
+';
+        $expected = array(
+            0 => array(
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_COMMENT, "  ; a comment"),
+                array(IniModifier::TK_WS, "  "),
+                array(IniModifier::TK_VALUE, 'foo', 'bar'),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_VALUE, 'bar', "baz
+[zoo]
+car=ford"),
+                array(IniModifier::TK_WS, ""),
+            ),
+            'aSection' => array(
+                array(IniModifier::TK_SECTION, "[aSection]"),
+                array(IniModifier::TK_VALUE, 'truc', 'machin'),
+                array(IniModifier::TK_WS, ""),
+            )
+        );
+
+        $parser = new testIniFileModifier('foo.ini', $content);
+        $this->assertEquals($expected, $parser->getContent());
+    }
+
 }

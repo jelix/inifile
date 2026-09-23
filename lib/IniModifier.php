@@ -2,7 +2,7 @@
 
 /**
  * @author     Laurent Jouanneau
- * @copyright  2008-2024 Laurent Jouanneau
+ * @copyright  2008-2026 Laurent Jouanneau
  *
  * @link       http://jelix.org
  * @licence    http://www.gnu.org/licenses/lgpl.html GNU Lesser General Public Licence, see LICENCE file
@@ -59,9 +59,15 @@ class IniModifier extends IniReader implements IniModifierInterface
         if (!preg_match('/^[^\\[\\]]*$/', $name)) {
             throw new IniInvalidArgumentException("Invalid value name $name");
         }
+
         if (!$section) {
             $section = 0;
         }
+
+        if (is_string($section) && preg_match('/(\\]|\\n)+/', $section)) {
+            throw new IniInvalidArgumentException("Invalid section name $section");
+        }
+
         if (is_array($value)) {
             if ($key !== null) {
                 throw new IniInvalidArgumentException('You cannot indicate a key for an array value');
@@ -485,6 +491,10 @@ class IniModifier extends IniReader implements IniModifierInterface
      */
     public function import(IniReaderInterface $ini, $sectionPrefix = '', $separator = '_')
     {
+        if (is_string($sectionPrefix) && preg_match('/(\\]|\\n)+/', $sectionPrefix)) {
+            throw new IniInvalidArgumentException("Invalid section prefix name $sectionPrefix");
+        }
+
         foreach ($ini->content as $section => $values) {
             if ($sectionPrefix) {
                 if ($section == '0') {

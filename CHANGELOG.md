@@ -8,6 +8,13 @@ Changelog
 - new minimum PHP version: 7.4.
 
 
+3.4.1
+=====
+
+- Fix `IniModifier::setValue()`: section name is checked before setting a value.
+  It must not contain line breaks and `]`, else ini content could be injected into the final ini content.
+  It may be a security issue if the application does not check the given section name.
+
 3.4.0
 =====
 
