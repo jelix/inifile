@@ -167,9 +167,9 @@ truc=machin2
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'bidule2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_VALUE, 'name', 'toto'),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -348,9 +348,9 @@ truc=machin2
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'machin2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'toto', 0),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -372,15 +372,15 @@ truc=machin2
                 array(IniModifier::TK_VALUE, 'truc', 'machin'),
                 array(IniModifier::TK_VALUE, 'flag', 'on'),
                 array(IniModifier::TK_VALUE, 'noflag', 'off'),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'theme', 'blue', 0),
+                array(IniModifier::TK_WS, ""),
             ),
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'machin2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'toto', 0),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -411,9 +411,9 @@ truc=machin2
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'machin2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_VALUE, 'name', 'toto'),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -440,9 +440,9 @@ truc=machin2
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'machin2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'toto', 0),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -477,8 +477,8 @@ foo[]=machine
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'bar', 0),
                 array(IniModifier::TK_VALUE, 'example', '1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'machine', 1),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'bla', 2),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -492,8 +492,8 @@ foo[]=machine
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'bar', 0),
                 array(IniModifier::TK_VALUE, 'example', '1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'machine', 1),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'bla', 2),
+                array(IniModifier::TK_WS, ""),
             ),
             'aSection' => array(
                 array(IniModifier::TK_SECTION, "[aSection]"),
@@ -511,8 +511,8 @@ foo[]=machine
                 array(IniModifier::TK_VALUE, 'foo', 'button'),
                 array(IniModifier::TK_VALUE, 'example', '1'),
                 array(IniModifier::TK_WS, '--'),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_WS, '--'),
+                array(IniModifier::TK_WS, ""),
             ),
             'aSection' => array(
                 array(IniModifier::TK_SECTION, "[aSection]"),
@@ -548,9 +548,9 @@ foo[]=machine
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'machin2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'toto', 0),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -577,11 +577,11 @@ foo[]=machine
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'machin2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'black', 0),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'brown', 1),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'yellow', 2),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -608,11 +608,11 @@ foo[]=machine
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
                 array(IniModifier::TK_VALUE, 'truc', 'machin2'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'red', 0),
                 array(IniModifier::TK_ARR_VALUE, 'name', 'white', 1),
                 array(IniModifier::TK_WS, '--'),
+                array(IniModifier::TK_WS, ""),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -657,8 +657,8 @@ truc=machin2
                 array(IniModifier::TK_VALUE, 'ddd', 'eee'),
                 array(IniModifier::TK_ARR_VALUE, 'mylist', 'brown', 1),
                 array(IniModifier::TK_VALUE, 'fff', 'ggg'),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'mylist', 'yellow', 2),
+                array(IniModifier::TK_WS, ""),
             ),
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
@@ -688,8 +688,8 @@ truc=machin2
                 array(IniModifier::TK_VALUE, 'ddd', 'eee'),
                 array(IniModifier::TK_WS, '--'),
                 array(IniModifier::TK_VALUE, 'fff', 'ggg'),
-                array(IniModifier::TK_WS, ""),
-                array(IniModifier::TK_WS, '--')
+                array(IniModifier::TK_WS, '--'),
+                array(IniModifier::TK_WS, "")
             ),
             'othersection' => array(
                 array(IniModifier::TK_SECTION, "[othersection]"),
@@ -734,8 +734,8 @@ foo[]=vla
                 array(IniModifier::TK_VALUE, 'example', '1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'machine', 'key1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'vla', 2),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'bla', 'champ'),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -750,8 +750,8 @@ foo[]=vla
                 array(IniModifier::TK_VALUE, 'example', '1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'modif', 'key1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'vla', 2),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'bla', 'champ'),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -766,8 +766,8 @@ foo[]=vla
                 array(IniModifier::TK_VALUE, 'example', '1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'modif', 'key1'),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'vla', 2),
-                array(IniModifier::TK_WS, ""),
                 array(IniModifier::TK_ARR_VALUE, 'foo', 'modif2', 'champ'),
+                array(IniModifier::TK_WS, ""),
             ),
         );
         $this->assertEquals($expected, $parser->getContent());
@@ -811,7 +811,6 @@ truc=true
 
 ; super section
 [the_section]
-
 truc=machin
 bidule=1
 truck=on
@@ -841,7 +840,6 @@ assoc[otherkey]=bus
 foo[]=baz
 assoc[key1]=car
 assoc[otherkey]=bus
-
 foo[]="other value"
 foo[]=five
 assoc[ov]="other value"
@@ -925,6 +923,197 @@ word=world
         $ini->setValue('bar', 'yo', "baz]\ncar=ford\n[zoo");
     }
 
+    public function testSetNewValueBeforeCommentOfNextSection()
+    {
+        $content = 'foo=bar
+[section1]
+truc=machin
 
+; comment about section2
+; on two lines
+[section2]
+truc=machin2
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('bidule', 'chose', 'section1');
+        $ini->setValue('foo2', 'bar2');
+        $expected = 'foo=bar
+foo2=bar2
+[section1]
+truc=machin
+bidule=chose
+
+; comment about section2
+; on two lines
+[section2]
+truc=machin2
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
+
+    public function testSetNewValueBeforeCommentWithoutEmptyLine()
+    {
+        $content = '[section1]
+truc=machin
+; comment about section2
+[section2]
+truc=machin2
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('bidule', 'chose', 'section1');
+        $ini->setValue('bidule2', 'chose2', 'section1');
+        $expected = '[section1]
+truc=machin
+bidule=chose
+bidule2=chose2
+
+; comment about section2
+[section2]
+truc=machin2
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
+
+    public function testSetNewValueBeforeCommentKeepsSectionComments()
+    {
+        $content = '[section1]
+truc=machin
+;old=value
+
+; comment about section2
+[section2]
+truc=machin2
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('bidule', 'chose', 'section1');
+        $expected = '[section1]
+truc=machin
+;old=value
+bidule=chose
+
+; comment about section2
+[section2]
+truc=machin2
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
+
+    public function testSetNewValueInEmptySectionBeforeCommentOfNextSection()
+    {
+        $content = '[section1]
+
+; comment about section2
+[section2]
+truc=machin2
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('bidule', 'chose', 'section1');
+        $expected = '[section1]
+bidule=chose
+
+; comment about section2
+[section2]
+truc=machin2
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
+
+    public function testSetNewValueAfterCommentOfCurrentSection()
+    {
+        // comments directly following the section header, or the start of
+        // the file, are related to the current section
+        $content = ';<?php die(\'\');?>
+[section1]
+; comment about section1
+[section2]
+truc=machin2
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('foo', 'bar');
+        $ini->setValue('bidule', 'chose', 'section1');
+        $expected = ';<?php die(\'\');?>
+foo=bar
+[section1]
+; comment about section1
+bidule=chose
+[section2]
+truc=machin2
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
+
+    public function testSetNewValueInLastSectionWithEndingComment()
+    {
+        $content = '[section1]
+truc=machin
+
+; final comment
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('bidule', 'chose', 'section1');
+        $expected = '[section1]
+truc=machin
+
+; final comment
+bidule=chose
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
+
+    public function testSetNewArrayValuesBeforeCommentOfNextSection()
+    {
+        $content = '[section1]
+truc=machin
+; comment about section2
+[section2]
+truc=machin2
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('list', array('a', 'b'), 'section1');
+        $ini->setValue('list', 'c', 'section1', '');
+        $expected = '[section1]
+truc=machin
+list[]=a
+list[]=b
+list[]=c
+
+; comment about section2
+[section2]
+truc=machin2
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
+
+    public function testSetNewValueBeforeEmptyLines()
+    {
+        $content = 'foo=bar
+
+[section1]
+truc=machin
+
+
+[section2]
+truc=machin2
+
+';
+        $ini = new testIniFileModifier('foo.ini', $content);
+        $ini->setValue('foo2', 'bar2');
+        $ini->setValue('bidule', 'chose', 'section1');
+        $ini->setValue('bidule2', 'chose2', 'section2');
+        $expected = 'foo=bar
+foo2=bar2
+
+[section1]
+truc=machin
+bidule=chose
+
+
+[section2]
+truc=machin2
+bidule2=chose2
+
+';
+        $this->assertEquals($expected, $ini->generate());
+    }
 
 }
