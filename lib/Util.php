@@ -152,7 +152,7 @@ class Util
     protected static function hasOnlyIntegerKeys(&$arr)
     {
         foreach ($arr as $k => $v) {
-            if (!is_integer($k)) {
+            if (!is_int($k)) {
                 return false;
             }
         }
