@@ -3,6 +3,11 @@ Changelog
 Next 3.*
 =========
 
+
+3.4.2
+=====
+
+- Fix a deprecated notice with PHP 8.6
 - `IniModifier::setValue()`: a new option added to a section is now inserted
   before the comments that precede the next section header, instead of after them.
   An empty line is kept between the new option and these comments.
