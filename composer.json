@@ -30,8 +30,9 @@
     },
     "minimum-stability": "stable",
     "extra" : {
-        "branch-alias": {
-            "dev-master": "3.5.0-dev"
-        }
+      "branch-alias": {
+        "dev-master": "3.5.0-dev",
+        "dev-3.4.dev": "3.4.0-dev"
+      }
     }
 }

@@ -142,7 +142,7 @@ class IniModifier extends IniReader implements IniModifierInterface
         }
         if (!$foundValue) {
             if ($key === null) {
-                $this->content[$section][] = array(self::TK_VALUE, $name, $value);
+                $this->addNewItem($section, array(self::TK_VALUE, $name, $value));
             } else {
                 if ($key === '') {
                     if ($lastKey != -1) {
@@ -151,10 +151,95 @@ class IniModifier extends IniReader implements IniModifierInterface
                         $key = 0;
                     }
                 }
-                $this->content[$section][] = array(self::TK_ARR_VALUE, $name, $value, $key);
+                $this->addNewItem($section, array(self::TK_ARR_VALUE, $name, $value, $key));
             }
             $this->modified = true;
         }
+    }
+
+    /**
+     * Add a new value token at the end of the values of the given section.
+     *
+     * - If the section is followed by another section, and if it ends with
+     *   comments related to the next section (comments placed just before the
+     *   next section header, and following a value or an empty line), the new
+     *   value is inserted before these comments, and an empty line is kept
+     *   between the new value and the comments.
+     * - Else, if the section ends with empty lines, the new value is inserted
+     *   before these empty lines.
+     *
+     * @param string|int $section
+     * @param array      $item    the token to add
+     */
+    protected function addNewItem($section, $item)
+    {
+        $tokens = &$this->content[$section];
+
+        $sections = array_keys($this->content);
+        $isLastSection = ((string) end($sections) === (string) $section);
+
+        $i = count($tokens) - 1;
+        $this->skipRemovedTokens($tokens, $i);
+
+        if (!$isLastSection && $i >= 0 && $tokens[$i][0] == self::TK_COMMENT) {
+            // comments block at the end of the section
+            while ($i >= 0 && ($tokens[$i][0] == self::TK_COMMENT
+                    || ($tokens[$i][0] == self::TK_WS && $tokens[$i][1] == '--'))) {
+                --$i;
+            }
+            $commentStart = $i + 1;
+            $hasEmptyLine = $this->skipEmptyLines($tokens, $i);
+
+            if (!$hasEmptyLine && ($i < 0 || $tokens[$i][0] == self::TK_SECTION)) {
+                // the comments block directly follows the section header or the
+                // start of the file, so we consider it is related to the current section
+                $tokens[] = $item;
+                return;
+            }
+
+            if ($hasEmptyLine) {
+                array_splice($tokens, $i + 1, 0, array($item));
+            } else {
+                array_splice($tokens, $commentStart, 0, array($item, array(self::TK_WS, '')));
+            }
+            return;
+        }
+
+        // no comments related to the next section: insert the value before
+        // the empty lines ending the section
+        if ($this->skipEmptyLines($tokens, $i)) {
+            array_splice($tokens, $i + 1, 0, array($item));
+        } else {
+            $tokens[] = $item;
+        }
+    }
+
+    /**
+     * move the index backward, over tokens of removed values.
+     */
+    private function skipRemovedTokens($tokens, &$i)
+    {
+        while ($i >= 0 && $tokens[$i][0] == self::TK_WS && $tokens[$i][1] == '--') {
+            --$i;
+        }
+    }
+
+    /**
+     * move the index backward, over empty lines and tokens of removed values.
+     *
+     * @return bool true if there is at least one empty line
+     */
+    private function skipEmptyLines($tokens, &$i)
+    {
+        $hasEmptyLine = false;
+        while ($i >= 0 && $tokens[$i][0] == self::TK_WS
+               && ($tokens[$i][1] == '--' || trim($tokens[$i][1]) === '')) {
+            if ($tokens[$i][1] != '--') {
+                $hasEmptyLine = true;
+            }
+            --$i;
+        }
+        return $hasEmptyLine;
     }
 
     protected function _compareNewValue($iniValue, $newValue)
@@ -196,7 +281,7 @@ class IniModifier extends IniReader implements IniModifierInterface
 
         foreach ($value as $k => $v) {
             if (!$foundKeys[$k]) {
-                $this->content[$section][] = array(self::TK_ARR_VALUE, $name, $v, $k);
+                $this->addNewItem($section, array(self::TK_ARR_VALUE, $name, $v, $k));
             }
         }
         $this->modified = true;
